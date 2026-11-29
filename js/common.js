@@ -7,6 +7,7 @@ window.HUB = (function () {
     { key: 'sql-explorer-v1', repo: 'SQL-Explorer', name: 'SQL Explorer', em: '🗄️', n: 16, sub: 'SQL for cloud, automation and threat hunting' },
     { key: 'bash-explorer-v1', repo: 'Bash-Explorer', name: 'Bash Explorer', em: '💲', n: 16, sub: 'Shell scripting for Linux automation, cloud and security' },
     { key: 'git-explorer-v1', repo: 'Git-Explorer', name: 'Git Explorer', em: '🌿', n: 16, sub: 'Version control, teamwork and Git security for cloud and DevOps' },
+    { key: 'typescript-explorer-v1', repo: 'TypeScript-Explorer', name: 'TypeScript Explorer', em: '🟦', n: 16, sub: 'Typed code for CDK, Lambda, security tooling and AI agents' },
     { key: 'iam-explorer-v1', repo: 'IAM-Explorer', name: 'IAM Explorer', em: '🔐', n: 13, sub: 'Policies, roles, SCPs, policy simulator' },
     { key: 'vpc-explorer-v1', repo: 'VPC-Explorer', name: 'VPC Explorer', em: '🌐', n: 13, sub: 'Subnets, routing, SGs, NACLs, packet tracer' },
     { key: 'iac-explorer-v1', repo: 'IaC-Explorer', name: 'IaC Explorer', em: '🏗️', n: 13, sub: 'CloudFormation, SAM, Terraform, CDK' },
