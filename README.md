@@ -8,11 +8,11 @@ My home base for learning cloud engineering, on the way from AWS Cloud Practitio
 
 | | |
 |---|---|
-| 🏠 **Home** | All 14 Explorer courses with live progress (read from your browser), CCP countdown, stats and roadmap |
+| 🏠 **Home** | All 15 Explorer courses with live progress (read from your browser), CCP countdown, stats and roadmap |
 | 🧭 **CCP Study Path 01–18** | 18 numbered modules in exam-guide order (must-know facts, exam traps, links into every resource, "I can…" checklists), 4 free-tier labs, the 20 most common mistakes, a glossary and an exam-eve checklist. Progress is saved in the browser. |
 | 📝 **CCP Exam Simulator** | 407 original CLF-C02-style questions, aligned with exam guide v1.3 (Oct 2026), across the 4 domains, including **3 fixed 65-question mock exams** (kept out of the random pool so they stay fresh) and links to AWS's official practice question set and pretest. Full exam (65 Q / 90 min, domain-weighted), half exam, quick 10 and domain practice. Flag for review, timer, domain breakdown, and an explanation for **every** option. Options are shuffled each attempt and least-seen questions come first. |
 | ⚡ **"Which service?" Drill** | 99 real-world scenarios, 108 AWS services, 15 seconds per round, same-category distractors, streak bonuses and a searchable service cheat sheet |
-| 📚 **My Mistakes** | A spaced-repetition deck shared by the hub **and all 14 courses**: every missed question comes back after 1 day and 3 days until it's answered right 3 times |
+| 📚 **My Mistakes** | A spaced-repetition deck shared by the hub **and all 15 courses**: every missed question comes back after 1 day and 3 days until it's answered right 3 times |
 
 ## The Explorer series
 
@@ -21,6 +21,7 @@ My home base for learning cloud engineering, on the way from AWS Cloud Practitio
 | [🐧 Linux Explorer](https://rmctech-ai.github.io/Linux-Explorer/) | Shell, files, permissions, processes, networking |
 | [🐍 Python Explorer](https://rmctech-ai.github.io/Python-Explorer/) | Python for cloud, automation and security |
 | [🐹 Go Explorer](https://rmctech-ai.github.io/Go-Explorer/) | Go for cloud, networking and security tools, with real Go running in the browser |
+| [🗄️ SQL Explorer](https://rmctech-ai.github.io/SQL-Explorer/) | SQL for cloud, automation and security, ending in a SQL threat hunt |
 | [🔐 IAM Explorer](https://rmctech-ai.github.io/IAM-Explorer/) | Policies, roles, SCPs, policy simulator |
 | [🌐 VPC Explorer](https://rmctech-ai.github.io/VPC-Explorer/) | Subnets, routing, SGs, NACLs, packet tracer |
 | [🏗️ IaC Explorer](https://rmctech-ai.github.io/IaC-Explorer/) | CloudFormation, SAM, Terraform, CDK |
