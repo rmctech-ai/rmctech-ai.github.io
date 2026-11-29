@@ -3,8 +3,8 @@ window.HUB = (function () {
   const COURSES = [
     { key: 'linux-explorer-v1', repo: 'Linux-Explorer', name: 'Linux Explorer', em: '🐧', n: 22, sub: 'Shell, files, permissions, processes, networking' },
     { key: 'python-explorer-v1', repo: 'Python-Explorer', name: 'Python Explorer', em: '🐍', n: 22, sub: 'Python for cloud, automation and security' },
-    { key: 'go-explorer-v1', repo: 'Go-Explorer', name: 'Go Explorer', em: '🐹', n: 18, sub: 'Go for cloud, networking and security tools' },
     { key: 'sql-explorer-v1', repo: 'SQL-Explorer', name: 'SQL Explorer', em: '🗄️', n: 16, sub: 'SQL for cloud, automation and threat hunting' },
+    { key: 'bash-explorer-v1', repo: 'Bash-Explorer', name: 'Bash Explorer', em: '💲', n: 16, sub: 'Shell scripting for Linux automation, cloud and security' },
     { key: 'iam-explorer-v1', repo: 'IAM-Explorer', name: 'IAM Explorer', em: '🔐', n: 13, sub: 'Policies, roles, SCPs, policy simulator' },
     { key: 'vpc-explorer-v1', repo: 'VPC-Explorer', name: 'VPC Explorer', em: '🌐', n: 13, sub: 'Subnets, routing, SGs, NACLs, packet tracer' },
     { key: 'iac-explorer-v1', repo: 'IaC-Explorer', name: 'IaC Explorer', em: '🏗️', n: 13, sub: 'CloudFormation, SAM, Terraform, CDK' },

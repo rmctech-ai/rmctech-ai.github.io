@@ -20,8 +20,8 @@ My home base for learning cloud engineering, on the way from AWS Cloud Practitio
 |---|---|
 | [🐧 Linux Explorer](https://rmctech-ai.github.io/Linux-Explorer/) | Shell, files, permissions, processes, networking |
 | [🐍 Python Explorer](https://rmctech-ai.github.io/Python-Explorer/) | Python for cloud, automation and security |
-| [🐹 Go Explorer](https://rmctech-ai.github.io/Go-Explorer/) | Go for cloud, networking and security tools, with real Go running in the browser |
 | [🗄️ SQL Explorer](https://rmctech-ai.github.io/SQL-Explorer/) | SQL for cloud, automation and security, ending in a SQL threat hunt |
+| [💲 Bash Explorer](https://rmctech-ai.github.io/Bash-Explorer/) | Shell scripting for Linux automation, cloud and security, with a bash simulator checked against real GNU bash |
 | [🔐 IAM Explorer](https://rmctech-ai.github.io/IAM-Explorer/) | Policies, roles, SCPs, policy simulator |
 | [🌐 VPC Explorer](https://rmctech-ai.github.io/VPC-Explorer/) | Subnets, routing, SGs, NACLs, packet tracer |
 | [🏗️ IaC Explorer](https://rmctech-ai.github.io/IaC-Explorer/) | CloudFormation, SAM, Terraform, CDK |
