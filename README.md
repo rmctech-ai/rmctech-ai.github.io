@@ -29,6 +29,7 @@ My home base for learning cloud engineering, on the way from AWS Cloud Practitio
 | [λ Serverless Explorer](https://rmctech-ai.github.io/Serverless-Explorer/) | Lambda, API Gateway, DynamoDB, events |
 | [🐳 Docker & Kubernetes Explorer](https://rmctech-ai.github.io/Docker-Explorer/) | Dockerfiles, Compose, Kubernetes, EKS, container security |
 | [🤖 AI Agent Explorer](https://rmctech-ai.github.io/AIAgent-Explorer/) | AI agents, tool use, agent security, RAG in Python |
+| [🛰️ NetProtocols Explorer](https://rmctech-ai.github.io/NetProtocols-Explorer/) | One lesson per protocol (ARP, DHCP, TCP, DNS, NAT, TLS, SSH, VPNs, email, SMB, MQTT, gRPC) with a packet-capturing network lab |
 | [🌐 HTTP & API Explorer](https://rmctech-ai.github.io/HTTP-Explorer/) | HTTP end to end, REST API design, OAuth 2.0/JWT, API security, OpenAPI, webhooks |
 | [☁️ AWS, S3 & CloudFront Explorer](https://rmctech-ai.github.io/AWS-Explorer/) | IAM policy evaluation, S3 file servers, CloudFront CDN, OAC, signed URLs, WAF |
 | [🔐 WebSecurity Explorer](https://rmctech-ai.github.io/WebSecurity-Explorer/) | Cryptography in Go, OWASP web attacks, API defense |

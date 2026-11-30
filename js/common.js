@@ -15,6 +15,7 @@ window.HUB = (function () {
     { key: 'serverless-explorer-v1', repo: 'Serverless-Explorer', name: 'Serverless Explorer', em: 'λ', n: 13, sub: 'Lambda, API Gateway, DynamoDB, events' },
     { key: 'docker-explorer-v1', repo: 'Docker-Explorer', name: 'Docker & Kubernetes Explorer', em: '🐳', n: 16, sub: 'Dockerfiles, Compose, Kubernetes, EKS and container security' },
     { key: 'aiagent-explorer-v1', repo: 'AIAgent-Explorer', name: 'AI Agent Explorer', em: '🤖', n: 16, sub: 'AI agents, tool use, agent security and RAG in Python' },
+    { key: 'netprotocols-explorer-v1', repo: 'NetProtocols-Explorer', name: 'NetProtocols Explorer', em: '🛰️', n: 18, sub: 'ARP to gRPC: DNS, TCP, TLS, SSH, VPNs, email auth, packet-capture lab' },
     { key: 'http-explorer-v1', repo: 'HTTP-Explorer', name: 'HTTP & API Explorer', em: '🌐', n: 16, sub: 'HTTP, REST design, OAuth/JWT, API security, OpenAPI, webhooks' },
     { key: 'aws-explorer-v1', repo: 'AWS-Explorer', name: 'AWS, S3 & CloudFront Explorer', em: '☁️', n: 16, sub: 'IAM evaluation, S3 file servers, CloudFront CDN, OAC, WAF' },
     { key: 'websecurity-explorer-v1', repo: 'WebSecurity-Explorer', name: 'WebSecurity Explorer', em: '🔐', n: 16, sub: 'Cryptography in Go, XSS, CSRF, SSRF, JWTs and API defense' },
