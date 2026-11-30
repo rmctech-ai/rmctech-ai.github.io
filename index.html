@@ -17,7 +17,7 @@
       <p class="kicker">CLOUD ENGINEER IN TRAINING → CLOUD SECURITY</p>
       <h1>Hi, I'm Raul. This is my cloud learning lab.</h1>
       <p class="mute">Twenty-six interactive courses I study with every week, each with animated diagrams, analogies, memory hooks, quizzes and hands-on labs that run in the browser. Plus a CCP exam simulator, a service drill and a spaced-repetition review deck that collects every question I miss.</p>
-      <div class="btnrow"><a class="btn grn" href="roadmap.html">START HERE: STUDY ROADMAP</a><a class="btn" href="ccp.html">CCP STUDY PATH 01–18</a><a class="btn gh" href="exam.html">START A CCP PRACTICE EXAM</a><a class="btn gh" href="https://training.resources.awscloud.com/associate-certification-articles/updated-cloud-practitioner-exam-prep-course" target="_blank" rel="noopener">OFFICIAL AWS QUESTIONS ↗</a><a class="btn gh" href="drill.html">"WHICH SERVICE?" DRILL</a><a class="btn gh" href="#projects">MY PROJECTS ↓</a><button class="btn gh" id="revBtn">REVIEW MY MISTAKES</button></div>
+      <div class="btnrow"><a class="btn grn" href="review10.html">TODAY: 10-DAY REVIEW PLAN</a><a class="btn gh" href="roadmap.html">STUDY ROADMAP</a><a class="btn" href="ccp.html">CCP STUDY PATH 01–18</a><a class="btn gh" href="exam.html">START A CCP PRACTICE EXAM</a><a class="btn gh" href="https://training.resources.awscloud.com/associate-certification-articles/updated-cloud-practitioner-exam-prep-course" target="_blank" rel="noopener">OFFICIAL AWS QUESTIONS ↗</a><a class="btn gh" href="drill.html">"WHICH SERVICE?" DRILL</a><a class="btn gh" href="#projects">MY PROJECTS ↓</a><button class="btn gh" id="revBtn">REVIEW MY MISTAKES</button></div>
     </div>
     <div class="card">
       <p class="kicker">AWS CLOUD PRACTITIONER (CLF-C02)</p>
@@ -48,6 +48,7 @@
 
   <h2>PRACTICE FOR THE EXAM</h2>
   <div class="grid g3">
+    <a class="card course" href="review10.html" style="border-color:var(--green)"><div class="hd"><span class="em">✅</span><div><h3>10-Day Final Review</h3><div class="n">DEC 1 → DEC 15 · CHECKLIST</div></div></div><p class="mute" style="margin:0">Day-by-day tasks across the Study Path, Simulator and Drill. Tick what's done, finished days get crossed out, mock exams tick themselves.</p><div class="bar"><i id="r10Bar" style="width:0%;background:var(--green)"></i></div><div class="meta"><span id="r10Txt">0 done</span><span>→</span></div></a>
     <a class="card course" href="ccp.html" style="border-color:var(--blue)"><div class="hd"><span class="em">🧭</span><div><h3>CCP Study Path 01–18</h3><div class="n">18 MODULES · 4 LABS · GLOSSARY</div></div></div><p class="mute" style="margin:0">One numbered path in exam-guide order: must-know facts, exam traps, "I can…" checklists, free-tier labs, the 20 most common mistakes and an exam-eve checklist.</p><div class="bar"><i id="ccpBar" style="width:0%"></i></div></a>
     <a class="card course" href="exam.html"><div class="hd"><span class="em">📝</span><div><h3>CCP Exam Simulator</h3><div class="n">407 QUESTIONS · 3 MOCK EXAMS</div></div></div><p class="mute" style="margin:0">Random 65-question exams weighted like the real one, three fixed mock exams to track progress, quick and domain modes, and an explanation for every option.</p><div class="meta"><span id="exHist">No attempts yet</span><span>→</span></div></a>
     <a class="card course" href="drill.html"><div class="hd"><span class="em">⚡</span><div><h3>"Which service?" Drill</h3><div class="n">99 SCENARIOS · 15 S EACH</div></div></div><p class="mute" style="margin:0">A use case appears; pick the AWS service before the timer runs out. Builds the instant recall the CCP rewards.</p><div class="meta"><span id="drBest">No best score yet</span><span>→</span></div></a>
@@ -63,8 +64,9 @@
 </main>
 <script src="js/common.js"></script>
 <script src="js/study.js"></script>
+<script src="js/review10.js"></script>
 <script>
-HUB.header('home');
+HUB.header('home'); REVIEW10.bar('home');
 (function () {
   const C = HUB.COURSES; let done = 0, xp = 0;
   C.forEach(c => { const p = HUB.progress(c); done += p.done; xp += p.xp; });
@@ -93,6 +95,7 @@ HUB.header('home');
   const all = Object.keys(STUDY.load()).length, due = STUDY.due().length;
   document.getElementById('sDue').textContent = due; document.getElementById('revTxt').textContent = `${all} saved · ${due} due now`;
   try { const fr = Object.keys(JSON.parse(localStorage.getItem('fg-reviewed-v1') || '{}')).length; document.getElementById('fgRev').textContent = fr + '/119 reviewed'; } catch (e) {}
+  { const T10 = REVIEW10.totals(), n = T10.n, d = T10.d; document.getElementById('r10Bar').style.width = T10.pct + '%'; const td = REVIEW10.todayDay(); document.getElementById('r10Txt').textContent = `${d}/${n} tasks${td ? ' · today: Day ' + td.n : ''}`; }
   document.getElementById('revBtn').onclick = document.getElementById('revCard').onclick = () => STUDY.review(false);
 })();
 </script>

@@ -9,6 +9,7 @@ My home base for learning cloud engineering, on the way from AWS Cloud Practitio
 | | |
 |---|---|
 | 🏠 **Home** | All 16 Explorer courses with live progress (read from your browser), CCP countdown, stats and roadmap |
+| ✅ **10-Day Final Review** | A day-by-day checklist for Dec 1–15: Study Path modules, domain practice, mock exams, rehearsal days and exam-day prep. Tick tasks as you go, finished days are crossed out, mock and full exams tick themselves, and today's tasks show at the top of the Hub, Study Path, Simulator and Drill. |
 | 🧭 **CCP Study Path 01–18** | 18 numbered modules in exam-guide order (must-know facts, exam traps, links into every resource, "I can…" checklists), 4 free-tier labs, the 20 most common mistakes, a glossary and an exam-eve checklist. Progress is saved in the browser. |
 | 📝 **CCP Exam Simulator** | 407 original CLF-C02-style questions, aligned with exam guide v1.3 (Oct 2026), across the 4 domains, including **3 fixed 65-question mock exams** (kept out of the random pool so they stay fresh) and links to AWS's official practice question set and pretest. Full exam (65 Q / 90 min, domain-weighted), half exam, quick 10 and domain practice. Flag for review, timer, domain breakdown, and an explanation for **every** option. Options are shuffled each attempt and least-seen questions come first. |
 | ⚡ **"Which service?" Drill** | 99 real-world scenarios, 108 AWS services, 15 seconds per round, same-category distractors, streak bonuses and a searchable service cheat sheet |

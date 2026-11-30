@@ -118,7 +118,7 @@
     S.qs.forEach(q => { per[q.d] = per[q.d] || [0, 0]; per[q.d][1]++; if (correct(q)) per[q.d][0]++; });
     if (!S.fb) S.qs.forEach(q => { if (!correct(q) && !q.multi) addMistake(q); });
     const d = db(); d.seen = d.seen || {}; S.qs.forEach(q => d.seen[q.i] = (d.seen[q.i] || 0) + 1);
-    d.history = (d.history || []).concat({ at: Date.now(), mode: S.mode, label: S.label, n, right, score, secs }).slice(-50); save(d);
+    d.history = (d.history || []).concat({ at: Date.now(), mode: S.mode, label: S.label, n, right, score, secs }).slice(-50); save(d); if (window.REVIEW10 && REVIEW10.refresh) REVIEW10.refresh();
     S.qs.forEach(q => q.locked = true);
     const weak = Object.entries(per).sort((a, b) => a[1][0] / a[1][1] - b[1][0] / b[1][1])[0];
     let filter = 'wrong';
@@ -146,5 +146,7 @@
     else if (e.key === 'Enter' && S.fb) { e.preventDefault(); const cb = $('#chkBtn'); if (cb && !cb.disabled) cb.click(); else if (q.locked) S.cur < S.qs.length - 1 ? go(S.cur + 1) : finish(); }
   });
   window.addEventListener('beforeunload', e => { if (S && !S.done && S.qs.some(answered)) { e.preventDefault(); e.returnValue = ''; } });
-  { const m = /domain=(\w+)/.exec(location.hash), k = /mock=(\d)/.exec(location.hash); if (m && DOM[m[1]]) start('domain', m[1]); else if (k && MOCKS.some(x => x.n === +k[1])) start('mock', k[1]); else home(); }
+  function route() { const m = /domain=(\w+)/.exec(location.hash), k = /mock=(\d)/.exec(location.hash), f = /mode=(full|half|quick)/.exec(location.hash); if (m && DOM[m[1]]) start('domain', m[1]); else if (k && MOCKS.some(x => x.n === +k[1])) start('mock', k[1]); else if (f) start(f[1]); else home(); }
+  route(); window.addEventListener('hashchange', () => { if (!S || S.done || !S.qs.some(answered) || confirmLeave()) { clearInterval(tick); route(); } });
+  let leaveArm = 0; function confirmLeave() { if (Date.now() - leaveArm < 5000) return true; leaveArm = Date.now(); HUB.toast('Exam in progress. Click the link again within 5 s to leave it.'); return false; }
 })();
