@@ -34,6 +34,7 @@ My home base for learning cloud engineering, on the way from AWS Cloud Practitio
 | [☁️ AWS, S3 & CloudFront Explorer](https://rmctech-ai.github.io/AWS-Explorer/) | IAM policy evaluation, S3 file servers, CloudFront CDN, OAC, signed URLs, WAF |
 | [🔐 WebSecurity Explorer](https://rmctech-ai.github.io/WebSecurity-Explorer/) | Cryptography in Go, OWASP web attacks, API defense |
 | [🚀 CI/CD Explorer](https://rmctech-ai.github.io/CICD-Explorer/) | GitHub Actions, OIDC, DevSecOps |
+| [📈 Observability Explorer](https://rmctech-ai.github.io/Observability-Explorer/) | CloudWatch metrics and percentiles, logs and Logs Insights, alarms, golden-signals dashboards, X-Ray, PromQL, SLOs, with a lab that replays a production hour |
 | [🛡️ Cloud Security Explorer](https://rmctech-ai.github.io/CloudSecurity-Explorer/) | CloudTrail hunting, KMS, GuardDuty, incident response |
 | [🏛️ Well-Architected Explorer](https://rmctech-ai.github.io/WellArchitected-Explorer/) | The 16 cloud design principles, the six pillars and a Review Board lab |
 | [🧭 Security Journey Explorer](https://rmctech-ai.github.io/aws-security-journey/course/) | My post-CCP security roadmap: foundations, AWS security, web/API/LLM attacks, GRC |

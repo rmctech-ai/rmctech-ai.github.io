@@ -20,6 +20,7 @@ window.HUB = (function () {
     { key: 'aws-explorer-v1', repo: 'AWS-Explorer', name: 'AWS, S3 & CloudFront Explorer', em: '☁️', n: 16, sub: 'IAM evaluation, S3 file servers, CloudFront CDN, OAC, WAF' },
     { key: 'websecurity-explorer-v1', repo: 'WebSecurity-Explorer', name: 'WebSecurity Explorer', em: '🔐', n: 16, sub: 'Cryptography in Go, XSS, CSRF, SSRF, JWTs and API defense' },
     { key: 'cicd-explorer-v1', repo: 'CICD-Explorer', name: 'CI/CD Explorer', em: '🚀', n: 16, sub: 'GitHub Actions, OIDC, migrations, releases, DevSecOps' },
+    { key: 'observability-explorer-v1', repo: 'Observability-Explorer', name: 'Observability Explorer', em: '📈', n: 14, sub: 'CloudWatch metrics, logs, alarms, dashboards, X-Ray, PromQL, SLOs' },
     { key: 'cloudsecurity-explorer-v1', repo: 'CloudSecurity-Explorer', name: 'Cloud Security Explorer', em: '🛡️', n: 12, sub: 'CloudTrail hunting, KMS, GuardDuty, IR' },
     { key: 'wellarchitected-explorer-v1', repo: 'WellArchitected-Explorer', name: 'Well-Architected Explorer', em: '🏛️', n: 16, sub: '16 design principles, 6 pillars, review board' },
     { key: 'security-journey-v1', repo: 'aws-security-journey/course', name: 'Security Journey Explorer', em: '🧭', n: 15, sub: 'Attack · Defense · In my world, Python defense lab' },
