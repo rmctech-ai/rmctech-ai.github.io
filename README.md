@@ -27,6 +27,7 @@ My home base for learning cloud engineering, on the way from AWS Cloud Practitio
 | [🌐 VPC Explorer](https://rmctech-ai.github.io/VPC-Explorer/) | Subnets, routing, SGs, NACLs, packet tracer |
 | [🏗️ IaC Explorer](https://rmctech-ai.github.io/IaC-Explorer/) | CloudFormation, SAM, Terraform, CDK |
 | [λ Serverless Explorer](https://rmctech-ai.github.io/Serverless-Explorer/) | Lambda, API Gateway, DynamoDB, events |
+| [🐳 Docker & Kubernetes Explorer](https://rmctech-ai.github.io/Docker-Explorer/) | Dockerfiles, Compose, Kubernetes, EKS, container security |
 | [🚀 CI/CD Explorer](https://rmctech-ai.github.io/CICD-Explorer/) | GitHub Actions, OIDC, DevSecOps |
 | [🛡️ Cloud Security Explorer](https://rmctech-ai.github.io/CloudSecurity-Explorer/) | CloudTrail hunting, KMS, GuardDuty, incident response |
 | [🏛️ Well-Architected Explorer](https://rmctech-ai.github.io/WellArchitected-Explorer/) | The 16 cloud design principles, the six pillars and a Review Board lab |
