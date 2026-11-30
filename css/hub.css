@@ -108,3 +108,17 @@ ol.loop{margin:6px 0;padding-left:18px} ol.loop li{margin:6px 0;font-size:12.5px
 .pj-sim{margin:0;font-size:11.5px;color:var(--mute)} .pj-sim b{font-size:9.5px;letter-spacing:.1em;color:var(--blue);margin-right:4px}
 .pj .meta{display:flex;justify-content:space-between;font-size:11px;color:var(--mute)}
 .pj .btnrow{margin-top:auto}
+
+/* explorer series by lane */
+.lane-sec{margin:0 0 22px}
+.lane-hd{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 10px;padding-left:10px;border-left:3px solid var(--blue)}
+.lane-hd h3{font-size:12px;letter-spacing:.14em;color:var(--blue);margin:0} .lane-hd .mute{font-size:12px}
+.lane-ai .lane-hd{border-color:var(--amber)} .lane-ai .lane-hd h3{color:var(--amber)}
+.lane-sec .pill{font-size:10px;border:1.5px solid var(--line);border-radius:20px;padding:2px 8px;color:var(--mute)}
+.lane-sec .ex .num{min-width:28px;height:28px;font-size:13px;border-width:1.5px;padding:0 6px}
+.lane-sec .ex.now{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue) inset}
+.lane-sec .ex.done{border-color:var(--green)}
+.ex-tags{display:flex;flex-wrap:wrap;gap:4px} .ex-tags span{font-size:9.5px;letter-spacing:.06em;border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:var(--mute)}
+.ex-tags .dp.deep{color:var(--green);border-color:var(--green)} .ex-tags .dp.skim{color:var(--amber);border-color:var(--amber)} .ex-tags .dp.later,.ex-tags .dp.optional{color:var(--mute)}
+.ex-tags .nx{color:#fff;background:var(--blue);border-color:var(--blue);font-weight:700}
+.lane-sec:nth-child(3) .lane-hd{border-color:var(--purple)} .lane-sec:nth-child(3) .lane-hd h3{color:var(--purple)}

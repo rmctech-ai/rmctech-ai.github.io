@@ -34,8 +34,8 @@
   <h2 id="projects">PORTFOLIO PROJECTS <span class="pj-sub">Well-Architected designs I'm building on AWS. Try each one as an interactive simulator first.</span></h2>
   <div class="grid g3 pj-grid" id="projectCards"></div>
 
-  <h2>THE EXPLORER SERIES</h2>
-  <div class="grid g4" id="courses"></div>
+  <h2>THE EXPLORER SERIES <span class="pj-sub">Sorted by my priorities for after the CCP exam: Cloud Engineer first, AI automation on the side, security for the long run. Numbers are the order I study them in.</span></h2>
+  <div id="courses"></div>
 
   <h2>AWS CITY MAP STUDY KIT</h2>
   <div class="grid g4">
@@ -67,13 +67,21 @@
 HUB.header('home');
 (function () {
   const C = HUB.COURSES; let done = 0, xp = 0;
-  document.getElementById('courses').innerHTML = C.map(c => { const p = HUB.progress(c); done += p.done; xp += p.xp;
-    return `<a class="card course" href="${HUB.BASE}${c.repo}/"><div class="hd"><span class="em">${c.em}</span><div><h3>${HUB.esc(c.name)}</h3><div class="n">${c.n} LESSONS</div></div></div>
-      <div class="mute" style="font-size:11.5px">${HUB.esc(c.sub)}</div><div class="bar"><i style="width:${p.pct}%"></i></div>
-      <div class="meta"><span>${p.done}/${c.n} · ${p.pct}%</span><span>${p.xp ? p.xp + ' XP' : p.started ? 'in progress' : 'start →'}</span></div></a>`; }).join('');
+  C.forEach(c => { const p = HUB.progress(c); done += p.done; xp += p.xp; });
+  const byKey = Object.fromEntries(C.map(c => [c.key, c])), seen = new Set(), order = [];
+  const card = (c, it, num, now, shared) => { const p = HUB.progress(c);
+    return `<a class="card course ex ${now ? 'now' : ''} ${p.pct === 100 ? 'done' : ''}" href="${HUB.BASE}${c.repo}/"><div class="hd"><span class="num">${num}</span><span class="em">${c.em}</span><div><h3>${HUB.esc(c.name)}</h3><div class="n">${c.n} LESSONS</div></div></div>
+      <div class="ex-tags"><span class="ph">${HUB.PHASE_NAMES[it[4]].toUpperCase()}</span>${it[4] === 5 ? "" : `<span class="dp ${it[1].toLowerCase()}">${it[1].toUpperCase()}</span>`}${shared ? '<span>ALSO IN LANE 1</span>' : ''}${now ? '<span class="nx">NEXT UP</span>' : ''}</div>
+      <div class="mute" style="font-size:11.5px">${HUB.esc(it[2])}</div><div class="bar"><i style="width:${p.pct}%"></i></div>
+      <div class="meta"><span>${p.done}/${c.n} · ${p.pct}%</span><span>${p.xp ? p.xp + ' XP' : p.started ? 'in progress' : 'start →'}</span></div></a>`; };
+  document.getElementById('courses').innerHTML = HUB.LANES.map(l => { let n = 0, nextSet = false;
+    const cards = l.items.map(it => { const c = byKey[it[0]]; if (!c) return ''; const shared = seen.has(c.key); seen.add(c.key); if (!shared) order.push(c);
+      const now = !nextSet && HUB.progress(c).pct < 100; if (now) nextSet = true; return card(c, it, ++n, now, shared); }).join('');
+    return `<section class="lane-sec lane-${l.id}"><div class="lane-hd"><h3>${HUB.esc(l.title)}</h3><span class="pill">${HUB.esc(l.hours)}</span><span class="mute">${HUB.esc(l.goal)}</span></div><div class="grid g4">${cards}</div></section>`; }).join('')
+    + `<p class="mute" style="font-size:12px;margin-top:6px">Why this order, the five phases and the project to finish each course with: <a href="roadmap.html">open the full study roadmap →</a></p>`;
   document.getElementById('sLessons').textContent = done; document.getElementById('sXp').textContent = xp;
-  const first = C.findIndex(c => HUB.progress(c).pct < 100);
-  document.getElementById('path').innerHTML = C.map((c, i) => `<span class="${HUB.progress(c).pct === 100 ? 'done' : i === first ? 'now' : ''}">${c.em} ${HUB.esc(c.name.replace(' Explorer', ''))}</span>`).join('<i>→</i>');
+  const first = order.findIndex(c => HUB.progress(c).pct < 100);
+  document.getElementById('path').innerHTML = order.map((c, i) => `<span class="${HUB.progress(c).pct === 100 ? 'done' : i === first ? 'now' : ''}">${c.em} ${HUB.esc(c.name.replace(' Explorer', ''))}</span>`).join('<i>→</i>');
   const days = Math.ceil((HUB.EXAM_DATE - Date.now()) / 86400000);
   document.getElementById('cd').textContent = days > 0 ? days : days === 0 ? 'TODAY' : '✓';
   document.getElementById('cdTxt').textContent = days > 0 ? `days to exam day (Dec 15, 2026)` : days === 0 ? 'Exam day. You’ve got this!' : 'Exam day has passed: on to SAA!';

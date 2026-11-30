@@ -28,6 +28,41 @@ window.HUB = (function () {
     { key: 'claudecode-explorer-v1', repo: 'ClaudeCode-Explorer', name: 'Claude Code Explorer', em: '🤖', n: 14, sub: 'Claude Code, MCP, Claude API, Bedrock' },
     { key: 'saa-explorer-v1', repo: 'SAA-Explorer', name: 'SAA Explorer', em: '🎓', n: 16, sub: 'SAA-C03 + roadmap to master Solutions Architect' }
   ];
+  /* Study priority (post-CCP): Lane 1 Cloud Engineer first, Lane 2 AI automation side hustle, Lane 3 security long-term.
+     items: [course key, depth, why now, finish-it project, phase (0-4, 5 = optional)], sorted by phase. Shared by the hub and the roadmap. */
+  const LANES = [
+    { id: 'cloud', title: 'LANE 1 · CLOUD ENGINEER', hours: '15 h / week', goal: 'Get hired: Cloud Support, Junior Cloud Engineer, DevOps-leaning roles.', items: [
+      ['linux-explorer-v1', 'Deep', 'Every support and on-call ticket starts in a shell', 'Harden an EC2 instance: users, sudo, SSH keys, log review', 0],
+      ['iam-explorer-v1', 'Deep', 'Cloud and security interviews both test it', 'Least-privilege roles for a 3-tier app', 0],
+      ['vpc-explorer-v1', 'Deep', 'The network is behind most outages and RCA questions', 'Design the 3-tier VPC and trace every packet path', 0],
+      ['netprotocols-explorer-v1', 'Deep', 'DNS, TLS, SSH, NAT: the language of troubleshooting', 'A written RCA of a DNS or TLS failure', 0],
+      ['bash-explorer-v1', 'Deep', 'Automate the boring parts of operations', 'A daily health-check script (disk, services, logs)', 1],
+      ['git-explorer-v1', 'Deep', 'Every repo, pipeline and code review needs it', 'Branches and PRs on every portfolio repo', 1],
+      ['aws-explorer-v1', 'Deep', 'Static hosting, bucket policies and CDN', 'Host the portfolio on S3 + CloudFront with OAC', 1],
+      ['python-explorer-v1', 'Deep', 'boto3, Lambda and automation all run on Python', 'A boto3 script that reports public or untagged resources', 1],
+      ['http-explorer-v1', 'Deep', 'Every API, webhook and integration (also Lane 2)', 'OpenAPI spec + contract tests for your API', 1],
+      ['iac-explorer-v1', 'Deep', 'Job posts ask for IaC and Terraform', 'The 3-tier app in CloudFormation, then Terraform', 2],
+      ['docker-explorer-v1', 'Deep', 'Containers and EKS are everywhere', 'Containerize an app; Compose and K8s manifests', 2],
+      ['cicd-explorer-v1', 'Deep', 'Pipelines with OIDC are how teams deploy', 'GitHub Actions deploy to AWS with OIDC', 2],
+      ['observability-explorer-v1', 'Deep', 'On-call work starts with an alarm', 'Dashboards, alarms and an SLO for your own app', 2],
+      ['serverless-explorer-v1', 'Deep', 'The cheapest real project (under $10 a month)', 'An API on Lambda + DynamoDB', 3],
+      ['sql-explorer-v1', 'Skim', 'RDS, log queries, Athena', 'Athena queries over your own CloudTrail logs', 3],
+      ['wellarchitected-explorer-v1', 'Skim', 'The language of design reviews', 'A Well-Architected review of your 3-tier app', 4],
+      ['saa-explorer-v1', 'Later', 'The next certification', 'SAA-C03, plus an ADR per project', 4]] },
+    { id: 'ai', title: 'LANE 2 · AI AUTOMATION', hours: '5 h / week', goal: 'Side income: workflows, APIs, agents, productized offers.', items: [
+      ['n8n-explorer-v1', 'Deep', 'The fastest path to paid work', 'A job-application tracker workflow', 0],
+      ['http-explorer-v1', 'Deep', 'Shared with Lane 1', 'Webhooks with HMAC signing into n8n', 1],
+      ['aiagent-explorer-v1', 'Deep', 'Agents and RAG are what clients ask for', 'A RAG assistant over your own notes', 2],
+      ['claudecode-explorer-v1', 'Deep', 'MCP, Claude API and Bedrock', 'An MCP server exposing your workflows', 3],
+      ['typescript-explorer-v1', 'Skim', 'CDK, n8n Code nodes, MCP servers', 'One Code node and one CDK stack', 4]] },
+    { id: 'sec', title: 'LANE 3 · SECURITY · IAM · CLOUD SECURITY', hours: '5 h / week, more once hired', goal: 'The long-term career: IAM Engineer, Cloud Security, Solutions Architect.', items: [
+      ['security-journey-v1', 'Deep', 'Attack and defense foundations', 'One page per attack + the AWS control that stops it', 1],
+      ['cloudsecurity-explorer-v1', 'Deep', 'CloudTrail hunting, KMS, GuardDuty, IR', 'A leaked-key runbook + auto-remediation Lambda', 2],
+      ['websecurity-explorer-v1', 'Deep', 'OWASP, crypto, tokens for API security', 'Secure your API: auth, validation, headers', 3],
+      ['go-explorer-v1', 'Skim', 'Security and cloud-native tools are written in Go', 'A small port or secret scanner', 4],
+      ['ruby-explorer-v1', 'Optional', 'Compliance as code, older DevOps tools', 'Only if a job needs it', 5]] }
+  ];
+  const PHASE_NAMES = ['Phase 0 · Dec 16 – Jan 14', 'Phase 1 · Jan 16 – Feb 28', 'Phase 2 · Mar – Apr', 'Phase 3 · May – Jun', 'Phase 4 · Jul →', 'Optional'];
   const BASE = 'https://rmctech-ai.github.io/';
   const EXAM_DATE = new Date('2026-12-15T09:00:00+08:00');
   const progress = c => { try { const p = JSON.parse(localStorage.getItem(c.key) || '{}'); const done = Object.keys(p.done || {}).length; return { done, xp: p.xp || 0, pct: Math.min(100, Math.round(done / c.n * 100)), started: !!p.last || done > 0 }; } catch (e) { return { done: 0, xp: 0, pct: 0, started: false }; } };
@@ -46,5 +81,5 @@ window.HUB = (function () {
     document.body.append(f);
   }
   let tt; function toast(t) { let el = document.querySelector('.toast'); if (!el) { el = document.createElement('div'); el.className = 'toast'; document.body.append(el); } el.textContent = t; el.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => el.classList.remove('show'), 2200); }
-  return { COURSES, BASE, EXAM_DATE, progress, esc, header, toast };
+  return { COURSES, LANES, PHASE_NAMES, BASE, EXAM_DATE, progress, esc, header, toast };
 })();

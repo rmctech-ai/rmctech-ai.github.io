@@ -2,38 +2,7 @@
 (function () {
   const C = Object.fromEntries(HUB.COURSES.map(c => [c.key, c]));
   const esc = HUB.esc;
-  const LANES = [
-    { id: 'cloud', title: 'LANE 1 · CLOUD ENGINEER', hours: '15 h / week', goal: 'Get hired: Cloud Support, Junior Cloud Engineer, DevOps-leaning roles.', items: [
-      ['linux-explorer-v1', 'Deep', 'Every support and on-call ticket starts in a shell', 'Harden an EC2 instance: users, sudo, SSH keys, log review'],
-      ['bash-explorer-v1', 'Deep', 'Automate the boring parts of operations', 'A daily health-check script (disk, services, logs)'],
-      ['git-explorer-v1', 'Deep', 'Every repo, pipeline and code review needs it', 'Branches and PRs on every portfolio repo'],
-      ['iam-explorer-v1', 'Deep', 'Cloud and security interviews both test it', 'Least-privilege roles for a 3-tier app'],
-      ['vpc-explorer-v1', 'Deep', 'The network is behind most outages and RCA questions', 'Design the 3-tier VPC and trace every packet path'],
-      ['netprotocols-explorer-v1', 'Deep', 'DNS, TLS, SSH, NAT: the language of troubleshooting', 'A written RCA of a DNS or TLS failure'],
-      ['aws-explorer-v1', 'Deep', 'Static hosting, bucket policies and CDN', 'Host the portfolio on S3 + CloudFront with OAC'],
-      ['python-explorer-v1', 'Deep', 'boto3, Lambda and automation all run on Python', 'A boto3 script that reports public or untagged resources'],
-      ['iac-explorer-v1', 'Deep', 'Job posts ask for IaC and Terraform', 'The 3-tier app in CloudFormation, then Terraform'],
-      ['docker-explorer-v1', 'Deep', 'Containers and EKS are everywhere', 'Containerize an app; Compose and K8s manifests'],
-      ['cicd-explorer-v1', 'Deep', 'Pipelines with OIDC are how teams deploy', 'GitHub Actions deploy to AWS with OIDC'],
-      ['observability-explorer-v1', 'Deep', 'On-call work starts with an alarm', 'Dashboards, alarms and an SLO for your own app'],
-      ['serverless-explorer-v1', 'Deep', 'The cheapest real project (under $10 a month)', 'An API on Lambda + DynamoDB'],
-      ['http-explorer-v1', 'Deep', 'Every API, webhook and integration (also Lane 2)', 'OpenAPI spec + contract tests for your API'],
-      ['sql-explorer-v1', 'Skim', 'RDS, log queries, Athena', 'Athena queries over your own CloudTrail logs'],
-      ['wellarchitected-explorer-v1', 'Skim', 'The language of design reviews', 'A Well-Architected review of your 3-tier app'],
-      ['saa-explorer-v1', 'Later', 'The next certification', 'SAA-C03, plus an ADR per project']] },
-    { id: 'ai', title: 'LANE 2 · AI AUTOMATION', hours: '5 h / week', goal: 'Side income: workflows, APIs, agents, productized offers.', items: [
-      ['n8n-explorer-v1', 'Deep', 'The fastest path to paid work', 'A job-application tracker workflow'],
-      ['http-explorer-v1', 'Deep', 'Shared with Lane 1', 'Webhooks with HMAC signing into n8n'],
-      ['aiagent-explorer-v1', 'Deep', 'Agents and RAG are what clients ask for', 'A RAG assistant over your own notes'],
-      ['claudecode-explorer-v1', 'Deep', 'MCP, Claude API and Bedrock', 'An MCP server exposing your workflows'],
-      ['typescript-explorer-v1', 'Skim', 'CDK, n8n Code nodes, MCP servers', 'One Code node and one CDK stack']] },
-    { id: 'sec', title: 'LANE 3 · SECURITY · IAM · CLOUD SECURITY', hours: '5 h / week, more once hired', goal: 'The long-term career: IAM Engineer, Cloud Security, Solutions Architect.', items: [
-      ['security-journey-v1', 'Deep', 'Attack and defense foundations', 'One page per attack + the AWS control that stops it'],
-      ['cloudsecurity-explorer-v1', 'Deep', 'CloudTrail hunting, KMS, GuardDuty, IR', 'A leaked-key runbook + auto-remediation Lambda'],
-      ['websecurity-explorer-v1', 'Deep', 'OWASP, crypto, tokens for API security', 'Secure your API: auth, validation, headers'],
-      ['go-explorer-v1', 'Skim', 'Security and cloud-native tools are written in Go', 'A small port or secret scanner'],
-      ['ruby-explorer-v1', 'Optional', 'Compliance as code, older DevOps tools', 'Only if a job needs it']] }
-  ];
+  const LANES = HUB.LANES;
   const PHASES = [
     ['0', 'Interview sprint', 'Dec 16 – Jan 14', 'Linux, IAM, VPC, NetProtocols (DNS, TLS, SSH) · n8n · TryHackMe + Hacksplaining', 'Portfolio on S3 + CloudFront, an n8n project, IAM and security badges, 6 STAR stories'],
     ['1', 'Foundations deep', 'Jan 16 – Feb 28', 'Bash, Git, Python, NetProtocols, AWS S3 & CloudFront · HTTP & API · Security Journey', 'boto3 audit script, one n8n offer you can sell'],
