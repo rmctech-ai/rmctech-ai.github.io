@@ -14,6 +14,7 @@ window.HUB = (function () {
     { key: 'iac-explorer-v1', repo: 'IaC-Explorer', name: 'IaC Explorer', em: '🏗️', n: 13, sub: 'CloudFormation, SAM, Terraform, CDK' },
     { key: 'serverless-explorer-v1', repo: 'Serverless-Explorer', name: 'Serverless Explorer', em: 'λ', n: 13, sub: 'Lambda, API Gateway, DynamoDB, events' },
     { key: 'docker-explorer-v1', repo: 'Docker-Explorer', name: 'Docker & Kubernetes Explorer', em: '🐳', n: 16, sub: 'Dockerfiles, Compose, Kubernetes, EKS and container security' },
+    { key: 'aiagent-explorer-v1', repo: 'AIAgent-Explorer', name: 'AI Agent Explorer', em: '🤖', n: 16, sub: 'AI agents, tool use, agent security and RAG in Python' },
     { key: 'websecurity-explorer-v1', repo: 'WebSecurity-Explorer', name: 'WebSecurity Explorer', em: '🔐', n: 16, sub: 'Cryptography in Go, XSS, CSRF, SSRF, JWTs and API defense' },
     { key: 'cicd-explorer-v1', repo: 'CICD-Explorer', name: 'CI/CD Explorer', em: '🚀', n: 16, sub: 'GitHub Actions, OIDC, migrations, releases, DevSecOps' },
     { key: 'cloudsecurity-explorer-v1', repo: 'CloudSecurity-Explorer', name: 'Cloud Security Explorer', em: '🛡️', n: 12, sub: 'CloudTrail hunting, KMS, GuardDuty, IR' },

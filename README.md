@@ -28,6 +28,7 @@ My home base for learning cloud engineering, on the way from AWS Cloud Practitio
 | [🏗️ IaC Explorer](https://rmctech-ai.github.io/IaC-Explorer/) | CloudFormation, SAM, Terraform, CDK |
 | [λ Serverless Explorer](https://rmctech-ai.github.io/Serverless-Explorer/) | Lambda, API Gateway, DynamoDB, events |
 | [🐳 Docker & Kubernetes Explorer](https://rmctech-ai.github.io/Docker-Explorer/) | Dockerfiles, Compose, Kubernetes, EKS, container security |
+| [🤖 AI Agent Explorer](https://rmctech-ai.github.io/AIAgent-Explorer/) | AI agents, tool use, agent security, RAG in Python |
 | [🔐 WebSecurity Explorer](https://rmctech-ai.github.io/WebSecurity-Explorer/) | Cryptography in Go, OWASP web attacks, API defense |
 | [🚀 CI/CD Explorer](https://rmctech-ai.github.io/CICD-Explorer/) | GitHub Actions, OIDC, DevSecOps |
 | [🛡️ Cloud Security Explorer](https://rmctech-ai.github.io/CloudSecurity-Explorer/) | CloudTrail hunting, KMS, GuardDuty, incident response |
