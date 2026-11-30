@@ -14,6 +14,16 @@ My home base for learning cloud engineering, on the way from AWS Cloud Practitio
 | ⚡ **"Which service?" Drill** | 99 real-world scenarios, 108 AWS services, 15 seconds per round, same-category distractors, streak bonuses and a searchable service cheat sheet |
 | 📚 **My Mistakes** | A spaced-repetition deck shared by the hub **and all 16 courses**: every missed question comes back after 1 day and 3 days until it's answered right 3 times |
 
+## Portfolio projects
+
+Well-Architected, production-ready designs I'm building on AWS after my CCP exam. Each repo has an interactive simulator: switch security controls off and watch what an attacker or a failure does.
+
+| Project | What it is | Simulator |
+|---|---|---|
+| [🧾 InvoiceIQ](https://github.com/rmctech-ai/InvoiceIQ) | AI invoice processing: WAF, Cognito, GuardDuty malware scan, Step Functions, Textract, Bedrock Guardrails + Claude, human approval, EventBridge → n8n | [Open ▶](https://rmctech-ai.github.io/InvoiceIQ/) |
+| [🏥 ClinicQueue](https://github.com/rmctech-ai/ClinicQueue) | Clinic booking on ECS Fargate in a 3-tier VPC across 2 AZs, RDS Multi-AZ, no double bookings, SMS/email reminders, blue/green deploys | [Open ▶](https://rmctech-ai.github.io/ClinicQueue/) |
+| [🛡️ GuardRail](https://github.com/rmctech-ai/GuardRail-AWS) | Multi-account security baseline: Organizations, Identity Center, SCPs/RCPs, org CloudTrail with Object Lock, Config, Security Hub, GuardDuty, auto-remediation | [Open ▶](https://rmctech-ai.github.io/GuardRail-AWS/) |
+
 ## The Explorer series
 
 | Course | Topic |

@@ -96,3 +96,15 @@ ol.loop{margin:6px 0;padding-left:18px} ol.loop li{margin:6px 0;font-size:12.5px
 .card ul{font-size:12.5px} .card ul li{margin:5px 0}
 @media (max-width:1000px){.phases{grid-template-columns:1fr 1fr}}
 @media (max-width:620px){.phases{grid-template-columns:1fr}}
+
+/* portfolio projects */
+.pj-sub{display:block;font-size:11px;letter-spacing:.02em;color:var(--mute);font-weight:400;margin-top:4px;text-transform:none}
+.pj{display:flex;flex-direction:column;gap:8px;border-color:color-mix(in srgb,var(--blue) 45%,var(--line))}
+.pj-grid{grid-template-columns:repeat(3,1fr)} @media (max-width:900px){.pj-grid{grid-template-columns:1fr}}
+.pj .hd{display:flex;align-items:center;gap:10px} .pj h3{font-size:15px;letter-spacing:.06em} .pj .em{font-size:28px} .pj .n{font-size:10.5px;color:var(--mute);letter-spacing:.1em}
+.pj-st{align-self:flex-start;font-size:9.5px;letter-spacing:.08em;font-weight:700;color:var(--green);border:1.5px solid var(--green);border-radius:20px;padding:2px 8px}
+.pj-what{margin:0;font-size:12.5px;line-height:1.5}
+.pj-tags{display:flex;flex-wrap:wrap;gap:5px} .pj-tags span{font-size:10.5px;border:1px solid var(--line);border-radius:4px;padding:2px 6px;color:var(--ink)}
+.pj-sim{margin:0;font-size:11.5px;color:var(--mute)} .pj-sim b{font-size:9.5px;letter-spacing:.1em;color:var(--blue);margin-right:4px}
+.pj .meta{display:flex;justify-content:space-between;font-size:11px;color:var(--mute)}
+.pj .btnrow{margin-top:auto}

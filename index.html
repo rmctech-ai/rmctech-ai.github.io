@@ -17,7 +17,7 @@
       <p class="kicker">CLOUD ENGINEER IN TRAINING → CLOUD SECURITY</p>
       <h1>Hi, I'm Raul. This is my cloud learning lab.</h1>
       <p class="mute">Twenty-six interactive courses I study with every week, each with animated diagrams, analogies, memory hooks, quizzes and hands-on labs that run in the browser. Plus a CCP exam simulator, a service drill and a spaced-repetition review deck that collects every question I miss.</p>
-      <div class="btnrow"><a class="btn grn" href="roadmap.html">START HERE: STUDY ROADMAP</a><a class="btn" href="ccp.html">CCP STUDY PATH 01–18</a><a class="btn gh" href="exam.html">START A CCP PRACTICE EXAM</a><a class="btn gh" href="https://training.resources.awscloud.com/associate-certification-articles/updated-cloud-practitioner-exam-prep-course" target="_blank" rel="noopener">OFFICIAL AWS QUESTIONS ↗</a><a class="btn gh" href="drill.html">"WHICH SERVICE?" DRILL</a><button class="btn gh" id="revBtn">REVIEW MY MISTAKES</button></div>
+      <div class="btnrow"><a class="btn grn" href="roadmap.html">START HERE: STUDY ROADMAP</a><a class="btn" href="ccp.html">CCP STUDY PATH 01–18</a><a class="btn gh" href="exam.html">START A CCP PRACTICE EXAM</a><a class="btn gh" href="https://training.resources.awscloud.com/associate-certification-articles/updated-cloud-practitioner-exam-prep-course" target="_blank" rel="noopener">OFFICIAL AWS QUESTIONS ↗</a><a class="btn gh" href="drill.html">"WHICH SERVICE?" DRILL</a><a class="btn gh" href="#projects">MY PROJECTS ↓</a><button class="btn gh" id="revBtn">REVIEW MY MISTAKES</button></div>
     </div>
     <div class="card">
       <p class="kicker">AWS CLOUD PRACTITIONER (CLF-C02)</p>
@@ -30,6 +30,9 @@
       </div>
     </div>
   </section>
+
+  <h2 id="projects">PORTFOLIO PROJECTS <span class="pj-sub">Well-Architected designs I'm building on AWS. Try each one as an interactive simulator first.</span></h2>
+  <div class="grid g3 pj-grid" id="projectCards"></div>
 
   <h2>THE EXPLORER SERIES</h2>
   <div class="grid g4" id="courses"></div>
@@ -86,5 +89,37 @@ HUB.header('home');
 })();
 </script>
 <script>try{const s=JSON.parse(localStorage.getItem("rmc-ccp-path")||"{}");const n=Object.values(s).filter(Boolean).length;document.getElementById("ccpBar").style.width=Math.round(n/(+localStorage.getItem("rmc-ccp-total")||62)*100)+"%";}catch(e){}</script>
+<script>
+(function () {
+  const P = [
+    { name: 'InvoiceIQ', em: '🧾', repo: 'InvoiceIQ', key: 'invoiceiq-sim-v1', tag: 'AI AUTOMATION · SERVERLESS',
+      what: 'AI invoice processing: reads supplier invoices, checks them against business rules, routes risky ones to a person, and exports approved ones to accounting through n8n.',
+      stack: ['CloudFront + WAF', 'Cognito', 'S3 + GuardDuty', 'Step Functions', 'Textract', 'Bedrock Guardrails', 'Claude', 'EventBridge → n8n'],
+      sim: 'Prompt injection, duplicates, malware, approval fraud, outages' },
+    { name: 'ClinicQueue', em: '🏥', repo: 'ClinicQueue', key: 'clinicqueue-sim-v1', tag: 'CONTAINERS · MULTI-AZ',
+      what: 'Clinic appointment booking with SMS and email reminders, built so two patients can never book the same slot and an AZ outage is only a blip.',
+      stack: ['ECS Fargate', '3-tier VPC, no NAT', 'ALB', 'RDS Multi-AZ', 'SQS + outbox', 'EventBridge Scheduler', 'CodeDeploy blue/green', 'AWS FIS'],
+      sim: 'Double booking, IDOR, bots, data exfiltration, bad deploys, AZ failure' },
+    { name: 'GuardRail', em: '🛡️', repo: 'GuardRail-AWS', key: 'guardrail-sim-v1', tag: 'CLOUD SECURITY · GOVERNANCE',
+      what: 'A multi-account security baseline: no root or long-lived keys, preventive guardrails, continuous detection, auto-remediation and a weekly compliance report.',
+      stack: ['Organizations', 'Identity Center', 'SCPs + RCPs', 'Block Public Access', 'Org CloudTrail + Object Lock', 'Config + Security Hub', 'GuardDuty', 'Auto-remediation'],
+      sim: 'Phished root, leaked keys, crypto miners, public buckets, log wiping' }
+  ];
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  document.getElementById('projectCards').innerHTML = P.map(p => {
+    let st = {}; try { st = JSON.parse(localStorage.getItem(p.key) || '{}'); } catch (e) {}
+    const solved = Object.keys(st.chall || {}).length, pct = solved * 10;
+    return `<div class="card pj">
+      <div class="hd"><span class="em">${p.em}</span><div><h3>${esc(p.name)}</h3><div class="n">${p.tag}</div></div></div>
+      <span class="pj-st">● SIMULATOR LIVE · AWS BUILD AFTER CCP</span>
+      <p class="mute pj-what">${esc(p.what)}</p>
+      <div class="pj-tags">${p.stack.map(t => `<span>${esc(t)}</span>`).join('')}</div>
+      <p class="pj-sim"><b>SIMULATES</b> ${esc(p.sim)}</p>
+      <div class="bar"><i style="width:${pct}%"></i></div>
+      <div class="meta"><span>${solved}/10 challenges solved</span><span>10 scenarios</span></div>
+      <div class="btnrow"><a class="btn grn" href="${HUB.BASE}${p.repo}/">▶ OPEN SIMULATOR</a><a class="btn gh" href="https://github.com/rmctech-ai/${p.repo}" target="_blank" rel="noopener">DESIGN &amp; CODE ↗</a></div>
+    </div>`; }).join('');
+})();
+</script>
 </body>
 </html>
