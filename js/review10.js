@@ -73,12 +73,12 @@ window.REVIEW10 = (function () {
       topics: ['30 minutes of notes only', 'Logistics ready', 'Sleep early'],
       tasks: [T('d14-notes', '30 minutes: my "mix-up" notes, nothing new', 30, null, 'plan'),
         T('d14-m18', 'Read Study Path module 18: Exam Day & Final Review', 15, 'ccp.html#m18', 'path'),
-        T('d14-id', 'Valid ID + Pearson VUE confirmation ready', 5, null, 'plan'),
-        T('d14-trip', 'Plan the trip to ISU Echague: arrive 30 minutes early', 10, null, 'plan'),
+        T('d14-id', 'Two original IDs ready (passport + a second ID with the same name and a signature) + Pearson VUE confirmation', 5, null, 'plan'),
+        T('d14-trip', 'Travel to Echague; in daylight, walk from the ISU gate to the CCSICT Main Building, 2nd floor (CompTIA Testing Center Room)', 10, null, 'plan'),
         T('d14-sleep', 'Sleep early', 0, null, 'plan')] },
     { n: 15, date: '2026-12-15', tip: 'You prepared for this. Read slowly, and only change an answer when you find a clear reason.', rev: [], hooks: [], title: 'EXAM DAY', dom: 'all', exam: true, focus: 'Read the last line first · look for "most cost-effective", "least overhead", "managed" · eliminate two · flag and return · never leave a blank.',
-      topics: ['Breakfast', 'Arrive 30 min early', 'Pass mark 700/1000'],
-      tasks: [T('d15-go', 'Arrive at the test center 30 minutes early', 0, null, 'plan'), T('d15-done', 'Exam taken!', 0, null, 'plan'), T('d15-pass', 'PASSED 🎉 (then tell Claude: time to build InvoiceIQ)', 0, null, 'plan')] }
+      topics: ['Breakfast', 'At CCSICT by 7:30 AM', 'Exam 8:00 AM', 'Pass mark 700/1000'],
+      tasks: [T('d15-go', 'At the test center by 7:30 AM (exam 8:00 AM; Pearson requires at least 15 min early)', 0, null, 'plan'), T('d15-done', 'Exam taken!', 0, null, 'plan'), T('d15-pass', 'PASSED 🎉 (then tell Claude: time to build InvoiceIQ)', 0, null, 'plan')] }
   ];
 
   const load = () => { try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { return {}; } };
@@ -155,7 +155,7 @@ window.REVIEW10 = (function () {
         <div class="card"><span>PLAN PROGRESS</span><b>${tt.d}/${tt.n}</b><div class="bar"><i style="width:${tt.pct}%"></i></div></div>
         <div class="card"><span>MOCK 1 · 2 · 3 BEST</span><b>${sc(best('Mock exam 1'))} · ${sc(best('Mock exam 2'))} · ${sc(best('Mock exam 3'))}</b><small>pass 700 · target 800+</small></div>
         <div class="card"><span>LATEST FULL EXAM</span><b>${fulls.length ? sc(fulls[fulls.length - 1].score) : sc(-1)}</b><small>${fulls.length} full exam(s) since Dec 1</small></div>
-        <div class="card"><span>DAYS TO EXAM</span><b>${Math.max(0, Math.ceil((Date.parse('2026-12-15T09:00:00+08:00') - Date.now()) / 86400000))}</b><small>Dec 15 · ISU Echague</small></div>
+        <div class="card"><span>DAYS TO EXAM</span><b>${Math.max(0, Math.ceil((Date.parse('2026-12-15T08:00:00+08:00') - Date.now()) / 86400000))}</b><small>Dec 15, 8:00 AM · ISU Echague</small></div>
       </div>
       <div class="card r10-routine"><p class="kicker">EVERY STUDY DAY · ABOUT 3 HOURS</p>
         <ol><li><b>20 min</b> My Mistakes: clear what's due</li><li><b>90 min</b> Today's Study Path modules + Field Guide services</li><li><b>45 min</b> Domain practice in the simulator, every explanation</li><li><b>15 min</b> "Which service?" Drill</li><li><b>10 min</b> Notes: the 3 things you keep mixing up</li></ol></div>

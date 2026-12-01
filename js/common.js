@@ -64,7 +64,7 @@ window.HUB = (function () {
   ];
   const PHASE_NAMES = ['Phase 0 · Dec 16 – Jan 14', 'Phase 1 · Jan 16 – Feb 28', 'Phase 2 · Mar – Apr', 'Phase 3 · May – Jun', 'Phase 4 · Jul →', 'Optional'];
   const BASE = 'https://rmctech-ai.github.io/';
-  const EXAM_DATE = new Date('2026-12-15T09:00:00+08:00');
+  const EXAM_DATE = new Date('2026-12-15T08:00:00+08:00');
   const progress = c => { try { const p = JSON.parse(localStorage.getItem(c.key) || '{}'); const done = Object.keys(p.done || {}).length; return { done, xp: p.xp || 0, pct: Math.min(100, Math.round(done / c.n * 100)), started: !!p.last || done > 0 }; } catch (e) { return { done: 0, xp: 0, pct: 0, started: false }; } };
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   function theme() { let t = 'dark'; try { t = localStorage.getItem('rmc-theme') || 'dark'; } catch (e) {} document.documentElement.dataset.theme = t; }
